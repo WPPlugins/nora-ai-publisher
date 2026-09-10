@@ -1,0 +1,98 @@
+/* global jQuery, norapAdmin */
+( function ( $ ) {
+	'use strict';
+
+	$( function () {
+		var $settingsForm = $( '#norap-settings-form' );
+		var $saveStatus = $( '#norap-save-status' );
+		var $generateBtn = $( '#norap-generate-now' );
+		var $generateStatus = $( '#norap-generate-status' );
+		var $retryBtn = $( '#norap-retry-registration' );
+		var $retryResult = $( '#norap-retry-result' );
+
+		function setStatus( $el, text, isError ) {
+			$el.text( text );
+			$el.toggleClass( 'norap-error', !! isError );
+			$el.toggleClass( 'norap-success', ! isError );
+		}
+
+		if ( $settingsForm.length ) {
+			$settingsForm.on( 'submit', function ( e ) {
+				e.preventDefault();
+
+				var data = $settingsForm.serializeArray();
+				data.push( { name: 'action', value: 'norap_save_settings' } );
+				data.push( { name: 'nonce', value: norapAdmin.nonce } );
+
+				setStatus( $saveStatus, 'Saving…', false );
+
+				$.post( norapAdmin.ajaxUrl, $.param( data ) )
+					.done( function ( response ) {
+						if ( response && response.success ) {
+							var message = response.data.message || 'Saved.';
+							if ( response.data.notes && response.data.notes.length ) {
+								message += ' (' + response.data.notes.join( ' ' ) + ')';
+							}
+							setStatus( $saveStatus, message, false );
+						} else {
+							setStatus( $saveStatus, ( response && response.data && response.data.message ) || 'Save failed.', true );
+						}
+					} )
+					.fail( function () {
+						setStatus( $saveStatus, 'Save failed, could not reach the server.', true );
+					} );
+			} );
+		}
+
+		if ( $generateBtn.length ) {
+			$generateBtn.on( 'click', function () {
+				$generateBtn.prop( 'disabled', true );
+				setStatus( $generateStatus, 'Generating… this can take up to 2 minutes.', false );
+
+				$.post( norapAdmin.ajaxUrl, {
+					action: 'norap_generate_now',
+					nonce: norapAdmin.nonce,
+				} )
+					.done( function ( response ) {
+						if ( response && response.success ) {
+							setStatus( $generateStatus, response.data.message || 'Done.', false );
+						} else {
+							setStatus( $generateStatus, ( response && response.data && response.data.message ) || 'Generation failed.', true );
+						}
+					} )
+					.fail( function () {
+						setStatus( $generateStatus, 'Request timed out or failed, the post may still be publishing in the background.', true );
+					} )
+					.always( function () {
+						$generateBtn.prop( 'disabled', false );
+					} );
+			} );
+		}
+
+		if ( $retryBtn.length ) {
+			$retryBtn.on( 'click', function () {
+				$retryBtn.prop( 'disabled', true );
+				setStatus( $retryResult, 'Retrying…', false );
+
+				$.post( norapAdmin.ajaxUrl, {
+					action: 'norap_retry_registration',
+					nonce: norapAdmin.nonce,
+				} )
+					.done( function ( response ) {
+						if ( response && response.success ) {
+							setStatus( $retryResult, 'Connected! Reloading…', false );
+							window.location.reload();
+						} else {
+							setStatus( $retryResult, ( response && response.data && response.data.message ) || 'Still failing.', true );
+						}
+					} )
+					.fail( function () {
+						setStatus( $retryResult, 'Request failed.', true );
+					} )
+					.always( function () {
+						$retryBtn.prop( 'disabled', false );
+					} );
+			} );
+		}
+	} );
+} )( jQuery );

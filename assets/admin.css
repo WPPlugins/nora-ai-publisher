@@ -1,0 +1,39 @@
+.norap-wrap .norap-status-card {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	padding: 16px 20px;
+	margin: 16px 0 24px;
+}
+
+.norap-wrap .norap-checkbox-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+	gap: 8px 16px;
+	max-width: 700px;
+	margin-bottom: 20px;
+}
+
+.norap-wrap h2 {
+	margin-top: 28px;
+}
+
+#norap-generate-status,
+#norap-save-status {
+	margin-left: 10px;
+	font-style: italic;
+}
+
+#norap-generate-status.norap-error,
+#norap-save-status.norap-error,
+#norap-retry-result.norap-error {
+	color: #b32d2e;
+	font-weight: 600;
+}
+
+#norap-generate-status.norap-success,
+#norap-save-status.norap-success,
+#norap-retry-result.norap-success {
+	color: #1a7e3c;
+	font-weight: 600;
+}
