@@ -18,6 +18,65 @@
 	margin-top: 28px;
 }
 
+.norap-plans-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+	gap: 16px;
+	max-width: 900px;
+	margin-bottom: 12px;
+}
+
+.norap-plan-card {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	padding: 18px 20px;
+}
+
+.norap-plan-card.norap-plan-current {
+	border-color: #2271b1;
+	background: #f0f6fc;
+}
+
+.norap-plan-card h3 {
+	margin: 0 0 6px;
+}
+
+.norap-plan-price {
+	font-size: 22px;
+	font-weight: 700;
+	margin: 0 0 12px;
+}
+
+.norap-plan-price span {
+	font-size: 13px;
+	font-weight: 400;
+	color: #646970;
+}
+
+.norap-plan-card ul {
+	list-style: none;
+	margin: 0 0 16px;
+	padding: 0;
+	font-size: 13px;
+	color: #646970;
+}
+
+.norap-plan-card li {
+	padding: 3px 0;
+}
+
+#norap-upgrade-status {
+	display: block;
+	margin: 10px 0 20px;
+	font-style: italic;
+}
+
+#norap-upgrade-status.norap-error {
+	color: #b32d2e;
+	font-weight: 600;
+}
+
 #norap-generate-status,
 #norap-save-status {
 	margin-left: 10px;

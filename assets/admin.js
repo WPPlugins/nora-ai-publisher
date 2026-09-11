@@ -69,6 +69,32 @@
 			} );
 		}
 
+		var $upgradeStatus = $( '#norap-upgrade-status' );
+		$( '.norap-upgrade-btn' ).on( 'click', function () {
+			var $btn = $( this );
+			var plan = $btn.data( 'plan' );
+			$btn.prop( 'disabled', true );
+			setStatus( $upgradeStatus, 'Redirecting to secure checkout…', false );
+
+			$.post( norapAdmin.ajaxUrl, {
+				action: 'norap_create_checkout',
+				plan: plan,
+				nonce: $btn.data( 'nonce' ),
+			} )
+				.done( function ( response ) {
+					if ( response && response.success && response.data.url ) {
+						window.location.href = response.data.url;
+					} else {
+						setStatus( $upgradeStatus, ( response && response.data && response.data.message ) || 'Could not start checkout.', true );
+						$btn.prop( 'disabled', false );
+					}
+				} )
+				.fail( function () {
+					setStatus( $upgradeStatus, 'Request failed, could not reach the server.', true );
+					$btn.prop( 'disabled', false );
+				} );
+		} );
+
 		if ( $retryBtn.length ) {
 			$retryBtn.on( 'click', function () {
 				$retryBtn.prop( 'disabled', true );

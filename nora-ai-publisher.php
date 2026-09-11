@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Nora AI Publisher
  * Description:       Automated, multi-language blog content: trending topics, AI-written SEO articles, AI cover images, and daily publishing, all handled for you. Requires connecting to the Nora AI Publisher API (see the "External services" section of the readme).
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 5.6
  * Requires PHP:      7.4
  * Author:            Nora Coaching
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 define( 'NORAP_PLUGIN_FILE', __FILE__ );
 define( 'NORAP_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
-define( 'NORAP_VERSION', '1.0.0' );
+define( 'NORAP_VERSION', '1.1.0' );
 
 require_once NORAP_PLUGIN_DIR . 'includes/class-norap-api-client.php';
 require_once NORAP_PLUGIN_DIR . 'includes/class-norap-activation.php';

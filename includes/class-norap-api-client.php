@@ -88,6 +88,22 @@ class Norap_Api_Client {
 	}
 
 	/**
+	 * Create a Stripe Checkout Session for an upgrade and return its URL.
+	 *
+	 * @return array|WP_Error
+	 */
+	public static function create_checkout( $tenant_id, $plan, $interval ) {
+		return self::post(
+			'/api/billing',
+			array(
+				'tenantId' => $tenant_id,
+				'plan'     => $plan,
+				'interval' => $interval,
+			)
+		);
+	}
+
+	/**
 	 * POST a JSON body with no tenant header (used only for registration,
 	 * which happens before a tenantId exists).
 	 */

@@ -31,7 +31,14 @@ class Norap_Admin_Page {
 		add_action( 'wp_ajax_norap_save_settings', array( $this, 'ajax_save_settings' ) );
 		add_action( 'wp_ajax_norap_generate_now', array( $this, 'ajax_generate_now' ) );
 		add_action( 'wp_ajax_norap_retry_registration', array( $this, 'ajax_retry_registration' ) );
+		add_action( 'wp_ajax_norap_create_checkout', array( $this, 'ajax_create_checkout' ) );
 	}
+
+	const PAID_PLANS = array(
+		'starter' => array( 'label' => 'Starter', 'monthly' => 9.99, 'annual' => 59.90, 'posts' => 8, 'languages' => 2 ),
+		'growth'  => array( 'label' => 'Growth', 'monthly' => 16.99, 'annual' => 99.90, 'posts' => 16, 'languages' => 3 ),
+		'pro'     => array( 'label' => 'Pro', 'monthly' => 39.99, 'annual' => 239.90, 'posts' => 60, 'languages' => 10 ),
+	);
 
 	public function register_menu() {
 		add_menu_page(
@@ -55,8 +62,9 @@ class Norap_Admin_Page {
 			'norap-admin',
 			'norapAdmin',
 			array(
-				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
-				'nonce'   => wp_create_nonce( 'norap_admin_nonce' ),
+				'ajaxUrl'  => admin_url( 'admin-ajax.php' ),
+				'nonce'    => wp_create_nonce( 'norap_admin_nonce' ),
+				'tenantId' => get_option( 'norap_tenant_id' ),
 			)
 		);
 	}
@@ -131,6 +139,31 @@ class Norap_Admin_Page {
 			<span id="norap-generate-status"></span>
 			<p class="description"><?php esc_html_e( 'Manually run the pipeline once, instead of waiting for the next scheduled run. This can take up to 2 minutes.', 'nora-ai-publisher' ); ?></p>
 		</div>
+
+		<h2><?php esc_html_e( 'Upgrade Your Plan', 'nora-ai-publisher' ); ?></h2>
+		<p class="description"><?php esc_html_e( 'More posts per month, more languages, and automatic scheduled publishing.', 'nora-ai-publisher' ); ?></p>
+		<div class="norap-plans-grid">
+			<?php foreach ( self::PAID_PLANS as $plan_key => $plan_info ) : ?>
+				<div class="norap-plan-card<?php echo ( $plan === $plan_key ) ? ' norap-plan-current' : ''; ?>">
+					<h3><?php echo esc_html( $plan_info['label'] ); ?></h3>
+					<p class="norap-plan-price">$<?php echo esc_html( number_format( $plan_info['monthly'], 2 ) ); ?><span>/mo</span></p>
+					<ul>
+						<li><?php echo esc_html( sprintf( /* translators: %d: number of posts per month */ __( '%d posts/month', 'nora-ai-publisher' ), $plan_info['posts'] ) ); ?></li>
+						<li><?php echo esc_html( sprintf( /* translators: %d: number of languages */ __( '%d languages', 'nora-ai-publisher' ), $plan_info['languages'] ) ); ?></li>
+						<li><?php esc_html_e( 'AI cover images', 'nora-ai-publisher' ); ?></li>
+						<li><?php esc_html_e( 'Automatic scheduling', 'nora-ai-publisher' ); ?></li>
+					</ul>
+					<?php if ( $plan === $plan_key ) : ?>
+						<button type="button" class="button" disabled><?php esc_html_e( 'Current Plan', 'nora-ai-publisher' ); ?></button>
+					<?php else : ?>
+						<button type="button" class="button button-primary norap-upgrade-btn" data-plan="<?php echo esc_attr( $plan_key ); ?>" data-nonce="<?php echo esc_attr( wp_create_nonce( 'norap_admin_nonce' ) ); ?>">
+							<?php echo esc_html( sprintf( /* translators: %s: plan name */ __( 'Upgrade to %s', 'nora-ai-publisher' ), $plan_info['label'] ) ); ?>
+						</button>
+					<?php endif; ?>
+				</div>
+			<?php endforeach; ?>
+		</div>
+		<span id="norap-upgrade-status"></span>
 
 		<form id="norap-settings-form">
 			<h2><?php esc_html_e( 'Niches', 'nora-ai-publisher' ); ?></h2>
@@ -316,5 +349,37 @@ class Norap_Admin_Page {
 		}
 
 		wp_send_json_success( array( 'message' => __( 'Connected successfully.', 'nora-ai-publisher' ) ) );
+	}
+
+	/**
+	 * AJAX: create a Stripe Checkout Session for an upgrade and return its URL.
+	 */
+	public function ajax_create_checkout() {
+		check_ajax_referer( 'norap_admin_nonce', 'nonce' );
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( array( 'message' => __( 'Not allowed.', 'nora-ai-publisher' ) ), 403 );
+		}
+
+		$tenant_id = get_option( 'norap_tenant_id' );
+		if ( ! $tenant_id ) {
+			wp_send_json_error( array( 'message' => __( 'This site is not registered yet.', 'nora-ai-publisher' ) ), 400 );
+		}
+
+		$plan = isset( $_POST['plan'] ) ? sanitize_text_field( wp_unslash( $_POST['plan'] ) ) : '';
+		if ( ! array_key_exists( $plan, self::PAID_PLANS ) ) {
+			wp_send_json_error( array( 'message' => __( 'Unknown plan.', 'nora-ai-publisher' ) ), 400 );
+		}
+
+		$result = Norap_Api_Client::create_checkout( $tenant_id, $plan, 'monthly' );
+
+		if ( is_wp_error( $result ) ) {
+			wp_send_json_error( array( 'message' => $result->get_error_message() ) );
+		}
+
+		if ( empty( $result['success'] ) || empty( $result['url'] ) ) {
+			wp_send_json_error( array( 'message' => $result['error'] ?? __( 'Could not start checkout.', 'nora-ai-publisher' ) ) );
+		}
+
+		wp_send_json_success( array( 'url' => $result['url'] ) );
 	}
 }

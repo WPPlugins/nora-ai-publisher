@@ -4,7 +4,7 @@ Tags: seo, blog, content, ai, automation
 Requires at least: 5.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -45,6 +45,11 @@ What the service sends back:
 
 By activating this plugin, you agree to this data being sent to and processed by the Nora AI Publisher API in order to provide the plugin's functionality.
 
+If you choose to upgrade to a paid plan, clicking an "Upgrade" button on the settings screen sends your site's unique tenant ID to Stripe (https://stripe.com), a third-party payment processor, to create a checkout session. You are then redirected to Stripe's own secure, hosted checkout page to enter payment details; the plugin itself never sees or stores your card information. This only happens if you actively choose to upgrade, it is not required to use the free tier.
+
+Stripe terms of service: https://stripe.com/legal/consumer
+Stripe privacy policy: https://stripe.com/privacy
+
 Terms of service: https://blog-api-v2-ashen.vercel.app/terms
 Privacy policy: https://blog-api-v2-ashen.vercel.app/privacy
 Support: support@noracoaching.com
@@ -60,7 +65,7 @@ Support: support@noracoaching.com
 
 = Does this cost anything? =
 
-The plugin is free to install. The current version runs on the free tier only (2 posts per month, 1 language, no auto-publish scheduling beyond the default). Paid tiers with more posts, more languages, and auto-publish scheduling are planned for a future release.
+The plugin is free to install and use on the free tier (2 posts per month, 1 language). Paid tiers with more posts, more languages, and automatic scheduled publishing are available directly from the plugin's settings screen (an "Upgrade Your Plan" section), billed monthly through Stripe.
 
 = What happens to the Application Password if I deactivate the plugin? =
 
@@ -79,6 +84,9 @@ Articles are generated server-side by the Nora AI Publisher API, then published 
 1. The Nora AI Publisher settings screen: niches, tone, keywords, and usage.
 
 == Changelog ==
+
+= 1.1.0 =
+* Added paid plan upgrades (Starter, Growth, Pro) directly from the settings screen, billed monthly through Stripe.
 
 = 1.0.0 =
 * Initial release: automated topic discovery, AI article generation, AI cover images, and scheduled publishing.
