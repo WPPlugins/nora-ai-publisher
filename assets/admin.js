@@ -69,6 +69,14 @@
 			} );
 		}
 
+		// The weekday boxes only matter for "On the days I choose".
+		var $scheduleDays = $( '#norap-schedule-days' );
+		function toggleScheduleDays() {
+			$scheduleDays.toggle( 'days' === $( 'input[name="scheduleMode"]:checked' ).val() );
+		}
+		$( 'input[name="scheduleMode"]' ).on( 'change', toggleScheduleDays );
+		toggleScheduleDays();
+
 		var $upgradeStatus = $( '#norap-upgrade-status' );
 		$( '.norap-upgrade-btn' ).on( 'click', function () {
 			var $btn = $( this );

@@ -2,29 +2,26 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Nora AI Publisher 1.1.0\n"
+"Project-Id-Version: Nora AI Publisher: AI Blog Writer & Auto Publishing 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/nora-ai-publisher\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-11T18:49:11+00:00\n"
+"POT-Creation-Date: 2026-10-08T10:07:47+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: nora-ai-publisher\n"
 
 #. Plugin Name of the plugin
 #: nora-ai-publisher.php
-#: includes/class-norap-admin-page.php:45
-#: includes/class-norap-admin-page.php:46
-#: includes/class-norap-admin-page.php:87
-msgid "Nora AI Publisher"
+msgid "Nora AI Publisher: AI Blog Writer & Auto Publishing"
 msgstr ""
 
 #. Description of the plugin
 #: nora-ai-publisher.php
-msgid "Automated, multi-language blog content: trending topics, AI-written SEO articles, AI cover images, and daily publishing, all handled for you. Requires connecting to the Nora AI Publisher API (see the \"External services\" section of the readme)."
+msgid "Write and publish blog posts automatically with AI. No API key needed. Articles built to be quoted by Google and AI assistants. Requires connecting to the Nora AI Publisher API (see the \"External services\" section of the readme)."
 msgstr ""
 
 #. Author of the plugin
@@ -37,170 +34,332 @@ msgstr ""
 msgid "https://www.noracoaching.com"
 msgstr ""
 
-#. translators: %s: error message from the registration attempt
+#: includes/class-norap-admin-page.php:61
+#: includes/class-norap-admin-page.php:62
+#: includes/class-norap-admin-page.php:152
+msgid "Nora AI Publisher"
+msgstr ""
+
 #: includes/class-norap-admin-page.php:93
+msgid "Monday"
+msgstr ""
+
+#: includes/class-norap-admin-page.php:94
+msgid "Tuesday"
+msgstr ""
+
+#: includes/class-norap-admin-page.php:95
+msgid "Wednesday"
+msgstr ""
+
+#: includes/class-norap-admin-page.php:96
+msgid "Thursday"
+msgstr ""
+
+#: includes/class-norap-admin-page.php:97
+msgid "Friday"
+msgstr ""
+
+#: includes/class-norap-admin-page.php:98
+msgid "Saturday"
+msgstr ""
+
+#: includes/class-norap-admin-page.php:99
+msgid "Sunday"
+msgstr ""
+
+#. translators: %s: error message from the registration attempt
+#: includes/class-norap-admin-page.php:158
 #, php-format
 msgid "Nora AI Publisher could not connect to its backend: %s"
 msgstr ""
 
-#: includes/class-norap-admin-page.php:96
+#: includes/class-norap-admin-page.php:161
+msgid "The plugin needs a WordPress site that is reachable on the internet. It cannot connect from a local test site or from WordPress Playground."
+msgstr ""
+
+#: includes/class-norap-admin-page.php:162
 msgid "Retry Connection"
 msgstr ""
 
-#: includes/class-norap-admin-page.php:103
+#: includes/class-norap-admin-page.php:169
 msgid "Nora AI Publisher has not registered this site yet. Try deactivating and reactivating the plugin."
 msgstr ""
 
-#: includes/class-norap-admin-page.php:111
+#: includes/class-norap-admin-page.php:177
 msgid "Unexpected response from the Nora AI Publisher backend."
 msgstr ""
 
-#: includes/class-norap-admin-page.php:131
+#: includes/class-norap-admin-page.php:229
+msgid "Start here:"
+msgstr ""
+
+#: includes/class-norap-admin-page.php:229
+msgid "tell us what your site is about, save, then press Generate Now."
+msgstr ""
+
+#: includes/class-norap-admin-page.php:235
 msgid "Plan:"
 msgstr ""
 
-#: includes/class-norap-admin-page.php:133
+#: includes/class-norap-admin-page.php:237
 msgid "Posts this month:"
 msgstr ""
 
-#: includes/class-norap-admin-page.php:137
+#: includes/class-norap-admin-page.php:241
 msgid "Generate Now"
 msgstr ""
 
-#: includes/class-norap-admin-page.php:140
-msgid "Manually run the pipeline once, instead of waiting for the next scheduled run. This can take up to 2 minutes."
+#: includes/class-norap-admin-page.php:244
+msgid "Writes one article now, instead of waiting for the next scheduled run. This can take up to 2 minutes."
 msgstr ""
 
-#: includes/class-norap-admin-page.php:143
+#: includes/class-norap-admin-page.php:248
+msgid "What is your site about?"
+msgstr ""
+
+#. translators: %d: max number of subjects allowed on the current plan
+#: includes/class-norap-admin-page.php:253
+#, php-format
+msgid "Describe your subjects in a few words, separated by commas. Your plan allows up to %d."
+msgstr ""
+
+#: includes/class-norap-admin-page.php:259
+msgid "Example: home gardening, growing vegetables, composting"
+msgstr ""
+
+#: includes/class-norap-admin-page.php:261
+msgid "Keywords"
+msgstr ""
+
+#: includes/class-norap-admin-page.php:262
+msgid "Optional. Words you want your articles to be found for, separated by commas. A few are used in each article."
+msgstr ""
+
+#: includes/class-norap-admin-page.php:265
+msgid "Language"
+msgstr ""
+
+#: includes/class-norap-admin-page.php:267
+msgid "Main language of your articles:"
+msgstr ""
+
+#. translators: %d: number of languages allowed on the current plan
+#: includes/class-norap-admin-page.php:279
+#, php-format
+msgid "Your plan publishes each article in up to %d languages. Each language becomes its own post. Tick the extra ones:"
+msgstr ""
+
+#: includes/class-norap-admin-page.php:283
+msgid "Publishing the same article in several languages is available on paid plans."
+msgstr ""
+
+#: includes/class-norap-admin-page.php:297
+msgid "Tone"
+msgstr ""
+
+#: includes/class-norap-admin-page.php:306
+msgid "When an article is ready"
+msgstr ""
+
+#: includes/class-norap-admin-page.php:310
+msgid "Publish it straight away"
+msgstr ""
+
+#: includes/class-norap-admin-page.php:314
+msgid "Save it as a draft, so I can read it first"
+msgstr ""
+
+#: includes/class-norap-admin-page.php:318
+msgid "Schedule"
+msgstr ""
+
+#: includes/class-norap-admin-page.php:320
+msgid "On the free plan, an article is written on the 1st and the 15th of each month. Choosing your own days is available on paid plans."
+msgstr ""
+
+#: includes/class-norap-admin-page.php:325
+msgid "Twice a month, on the 1st and the 15th"
+msgstr ""
+
+#: includes/class-norap-admin-page.php:329
+msgid "On the days I choose"
+msgstr ""
+
+#: includes/class-norap-admin-page.php:333
+msgid "Every day"
+msgstr ""
+
+#: includes/class-norap-admin-page.php:346
+msgid "Time of day:"
+msgstr ""
+
+#. translators: %s: the site's timezone, e.g. Europe/Paris
+#: includes/class-norap-admin-page.php:356
+#, php-format
+msgid "In your site's timezone (%s)."
+msgstr ""
+
+#: includes/class-norap-admin-page.php:363
+msgid "Images"
+msgstr ""
+
+#: includes/class-norap-admin-page.php:366
+msgid "Include a cover image with each article"
+msgstr ""
+
+#: includes/class-norap-admin-page.php:370
+msgid "Save Settings"
+msgstr ""
+
+#: includes/class-norap-admin-page.php:375
 msgid "Upgrade Your Plan"
 msgstr ""
 
-#: includes/class-norap-admin-page.php:144
-msgid "More posts per month, more languages, and automatic scheduled publishing."
+#: includes/class-norap-admin-page.php:376
+msgid "More posts per month, more languages, and a schedule on the days you choose."
 msgstr ""
 
 #. translators: %d: number of posts per month
-#: includes/class-norap-admin-page.php:151
+#: includes/class-norap-admin-page.php:383
 #, php-format
 msgid "%d posts/month"
 msgstr ""
 
 #. translators: %d: number of languages
-#: includes/class-norap-admin-page.php:152
+#: includes/class-norap-admin-page.php:384
 #, php-format
 msgid "%d languages"
 msgstr ""
 
 #. translators: %d: number of languages
-#: includes/class-norap-admin-page.php:153
+#: includes/class-norap-admin-page.php:385
 msgid "AI cover images"
 msgstr ""
 
-#: includes/class-norap-admin-page.php:154
+#: includes/class-norap-admin-page.php:386
 msgid "Automatic scheduling"
 msgstr ""
 
-#: includes/class-norap-admin-page.php:157
+#: includes/class-norap-admin-page.php:389
 msgid "Current Plan"
 msgstr ""
 
 #. translators: %s: plan name
-#: includes/class-norap-admin-page.php:160
+#: includes/class-norap-admin-page.php:392
 #, php-format
 msgid "Upgrade to %s"
 msgstr ""
 
-#: includes/class-norap-admin-page.php:169
-msgid "Niches"
-msgstr ""
-
-#. translators: %d: max number of niches allowed on the current plan
-#: includes/class-norap-admin-page.php:174
-#, php-format
-msgid "Your plan allows up to %d niche(s)."
-msgstr ""
-
-#: includes/class-norap-admin-page.php:189
-msgid "Tone"
-msgstr ""
-
-#: includes/class-norap-admin-page.php:198
-msgid "Custom Keywords"
-msgstr ""
-
-#: includes/class-norap-admin-page.php:199
-msgid "Comma-separated. A random sample is used per article for variety."
-msgstr ""
-
-#: includes/class-norap-admin-page.php:202
-msgid "Images"
-msgstr ""
-
-#: includes/class-norap-admin-page.php:205
-msgid "Include a cover image with each article"
-msgstr ""
-
-#: includes/class-norap-admin-page.php:209
-msgid "Save Settings"
-msgstr ""
-
-#: includes/class-norap-admin-page.php:214
+#: includes/class-norap-admin-page.php:400
 msgid "Recent Posts"
 msgstr ""
 
-#: includes/class-norap-admin-page.php:216
+#: includes/class-norap-admin-page.php:402
 msgid "No posts yet."
 msgstr ""
 
-#: includes/class-norap-admin-page.php:221
+#: includes/class-norap-admin-page.php:407
 msgid "Title"
 msgstr ""
 
-#: includes/class-norap-admin-page.php:222
+#: includes/class-norap-admin-page.php:408
 msgid "Status"
 msgstr ""
 
-#: includes/class-norap-admin-page.php:223
+#: includes/class-norap-admin-page.php:409
 msgid "Created"
 msgstr ""
 
-#: includes/class-norap-admin-page.php:248
-#: includes/class-norap-admin-page.php:299
-#: includes/class-norap-admin-page.php:341
-#: includes/class-norap-admin-page.php:360
+#: includes/class-norap-admin-page.php:436
+msgid "Published"
+msgstr ""
+
+#: includes/class-norap-admin-page.php:437
+msgid "Draft"
+msgstr ""
+
+#: includes/class-norap-admin-page.php:438
+msgid "Being written"
+msgstr ""
+
+#: includes/class-norap-admin-page.php:439
+msgid "Not published"
+msgstr ""
+
+#: includes/class-norap-admin-page.php:465
+#: includes/class-norap-admin-page.php:579
+#: includes/class-norap-admin-page.php:625
+#: includes/class-norap-admin-page.php:644
 msgid "Not allowed."
 msgstr ""
 
-#: includes/class-norap-admin-page.php:253
-#: includes/class-norap-admin-page.php:304
-#: includes/class-norap-admin-page.php:365
+#: includes/class-norap-admin-page.php:470
+#: includes/class-norap-admin-page.php:584
+#: includes/class-norap-admin-page.php:649
 msgid "This site is not registered yet."
 msgstr ""
 
-#: includes/class-norap-admin-page.php:278
+#: includes/class-norap-admin-page.php:476
+msgid "Please say what your site is about first."
+msgstr ""
+
+#: includes/class-norap-admin-page.php:508
+msgid "Please tick at least one day for your schedule."
+msgstr ""
+
+#: includes/class-norap-admin-page.php:539
 msgid "Save failed."
 msgstr ""
 
-#: includes/class-norap-admin-page.php:283
+#: includes/class-norap-admin-page.php:544
 msgid "Settings saved."
 msgstr ""
 
-#: includes/class-norap-admin-page.php:323
-msgid "Generation did not complete."
+#: includes/class-norap-admin-page.php:559
+msgid "Tell us what your site is about first, save, then try again."
 msgstr ""
 
-#: includes/class-norap-admin-page.php:329
-msgid "Post generated and published."
+#: includes/class-norap-admin-page.php:560
+msgid "You have used all the posts in your plan for this month. Upgrade for more, or wait for next month."
 msgstr ""
 
-#: includes/class-norap-admin-page.php:351
+#: includes/class-norap-admin-page.php:561
+msgid "No new topic was found for your subjects. Try adding a few keywords, then try again."
+msgstr ""
+
+#: includes/class-norap-admin-page.php:562
+msgid "An article is already being written. Give it two minutes, then reload this page."
+msgstr ""
+
+#: includes/class-norap-admin-page.php:563
+msgid "An article was already written today."
+msgstr ""
+
+#: includes/class-norap-admin-page.php:564
+msgid "The article could not be translated into your language right now. Please try again in a few minutes."
+msgstr ""
+
+#: includes/class-norap-admin-page.php:603
+msgid "The article could not be written this time. Please try again."
+msgstr ""
+
+#: includes/class-norap-admin-page.php:612
+msgid "Article written and saved as a draft. You will find it under Posts."
+msgstr ""
+
+#: includes/class-norap-admin-page.php:613
+msgid "Article written and published."
+msgstr ""
+
+#: includes/class-norap-admin-page.php:635
 msgid "Connected successfully."
 msgstr ""
 
-#: includes/class-norap-admin-page.php:370
+#: includes/class-norap-admin-page.php:654
 msgid "Unknown plan."
 msgstr ""
 
-#: includes/class-norap-admin-page.php:380
+#: includes/class-norap-admin-page.php:664
 msgid "Could not start checkout."
 msgstr ""

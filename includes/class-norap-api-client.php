@@ -22,6 +22,14 @@ class Norap_Api_Client {
 	const API_BASE = 'https://blog-api-v2-ashen.vercel.app';
 
 	/**
+	 * The backend's base URL. A developer can point a test site at another
+	 * backend by defining NORAP_API_BASE in wp-config.php.
+	 */
+	private static function base() {
+		return defined( 'NORAP_API_BASE' ) ? untrailingslashit( NORAP_API_BASE ) : self::API_BASE;
+	}
+
+	/**
 	 * Register this site as a new tenant. Called once, from the activation
 	 * hook, with an Application Password the plugin just created itself.
 	 *
@@ -66,7 +74,7 @@ class Norap_Api_Client {
 	}
 
 	/**
-	 * Save settings (niches, languages, tone, keywords, etc.).
+	 * Save settings (subjects, languages, tone, keywords, schedule, etc.).
 	 *
 	 * @return array|WP_Error
 	 */
@@ -109,7 +117,7 @@ class Norap_Api_Client {
 	 */
 	private static function post( $path, $body ) {
 		$response = wp_remote_post(
-			self::API_BASE . $path,
+			self::base() . $path,
 			array(
 				'timeout' => 30,
 				'headers' => array( 'Content-Type' => 'application/json' ),
@@ -134,7 +142,7 @@ class Norap_Api_Client {
 		if ( null !== $body ) {
 			$args['body'] = wp_json_encode( $body );
 		}
-		$response = wp_remote_request( self::API_BASE . $path, $args );
+		$response = wp_remote_request( self::base() . $path, $args );
 		return self::handle_response( $response );
 	}
 
