@@ -4,7 +4,7 @@ Tags: ai, blog, content, automation, aeo
 Requires at least: 5.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -82,6 +82,7 @@ What is sent to this service:
 * Your site's URL, an admin username, and a WordPress Application Password created by the plugin (used so the service can publish posts to your site on your behalf).
 * Your settings: the subjects you describe, keywords, tone, languages, publishing mode and schedule (used to write articles that fit your site and to publish them when you asked).
 * Your site name and admin email (used to register your account).
+* If setup fails on your site: your site's URL, the step that failed, the error message, and your WordPress, PHP and plugin versions (used only so we can find and fix setup problems; no passwords or content are sent).
 
 What the service sends back:
 
@@ -182,6 +183,9 @@ Nora AI Publisher is built and maintained by Nora Coaching. Support: support@nor
 1. The settings screen: your subjects, language, tone, publishing mode and schedule.
 
 == Changelog ==
+
+= 1.2.1 =
+* Improved: if setup fails when you activate the plugin, the reason is sent to us so we can fix it (see External services). No passwords or content are sent.
 
 = 1.2.0 =
 * New: write about any subject. Describe your site in your own words instead of choosing from a fixed list.

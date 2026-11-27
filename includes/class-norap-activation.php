@@ -12,6 +12,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
+ * Save a setup failure for the admin page and report it to the backend.
+ * Only for failures the backend cannot see: when registration reaches it and
+ * is refused there, it already logs that itself.
+ */
+function norap_registration_failed( $stage, $message ) {
+	update_option( 'norap_registration_error', $message );
+	Norap_Api_Client::report_registration_error( $stage, $message );
+}
+
+/**
  * Runs on register_activation_hook(). Idempotent, safe to run again if a
  * previous registration attempt failed (see norap_registration_error option).
  */
@@ -24,12 +34,12 @@ function norap_activate() {
 
 	$user = wp_get_current_user();
 	if ( ! $user || ! $user->exists() ) {
-		update_option( 'norap_registration_error', 'No current user context during activation.' );
+		norap_registration_failed( 'no_user', 'No current user context during activation.' );
 		return;
 	}
 
 	if ( ! class_exists( 'WP_Application_Passwords' ) ) {
-		update_option( 'norap_registration_error', 'Application Passwords are not available on this WordPress install (requires WordPress 5.6+).' );
+		norap_registration_failed( 'no_app_passwords', 'Application Passwords are not available on this WordPress install (requires WordPress 5.6+).' );
 		return;
 	}
 
@@ -40,7 +50,7 @@ function norap_activate() {
 	);
 
 	if ( is_wp_error( $created ) ) {
-		update_option( 'norap_registration_error', $created->get_error_message() );
+		norap_registration_failed( 'app_password_create', $created->get_error_message() );
 		return;
 	}
 
@@ -59,7 +69,7 @@ function norap_activate() {
 	);
 
 	if ( is_wp_error( $response ) ) {
-		update_option( 'norap_registration_error', $response->get_error_message() );
+		norap_registration_failed( 'register_request', $response->get_error_message() );
 		WP_Application_Passwords::delete_application_password( $user->ID, $item['uuid'] );
 		return;
 	}

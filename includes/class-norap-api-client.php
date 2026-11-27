@@ -65,6 +65,34 @@ class Norap_Api_Client {
 	}
 
 	/**
+	 * Tell the backend that setup failed on this site, so failures that
+	 * never reach registration can still be seen. Sends no credentials.
+	 * Fire-and-forget: activation must not wait on it or fail because of it.
+	 */
+	public static function report_registration_error( $stage, $error ) {
+		global $wp_version;
+		wp_remote_post(
+			self::base() . '/api/webhooks/wordpress',
+			array(
+				'timeout'  => 5,
+				'blocking' => false,
+				'headers'  => array( 'Content-Type' => 'application/json' ),
+				'body'     => wp_json_encode(
+					array(
+						'action'        => 'registration_error',
+						'siteUrl'       => home_url( '/' ),
+						'stage'         => $stage,
+						'error'         => $error,
+						'wpVersion'     => $wp_version,
+						'phpVersion'    => PHP_VERSION,
+						'pluginVersion' => NORAP_VERSION,
+					)
+				),
+			)
+		);
+	}
+
+	/**
 	 * Fetch this tenant's current settings, usage, and recent posts.
 	 *
 	 * @return array|WP_Error
