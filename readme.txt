@@ -4,7 +4,7 @@ Tags: ai, blog, content, automation, aeo
 Requires at least: 5.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -150,6 +150,10 @@ Google's rules target pages produced in bulk with no value for the reader, howev
 
 40 languages: English, Arabic, Bengali, Bulgarian, Catalan, Chinese (Simplified and Traditional), Croatian, Czech, Danish, Dutch, Filipino, Finnish, French, German, Greek, Hebrew, Hindi, Hungarian, Indonesian, Italian, Japanese, Korean, Malay, Norwegian, Persian, Polish, Portuguese, Romanian, Russian, Serbian, Slovak, Spanish, Swahili, Swedish, Thai, Turkish, Ukrainian, Urdu and Vietnamese. Arabic, Hebrew, Persian and Urdu articles are laid out right to left. You choose one main language on the free plan, and up to 10 languages on Pro. Articles are written in English first and then translated. Free and Starter use machine translation. Growth and Pro use AI translation, which reads more naturally.
 
+= Does it work with Polylang or WPML? =
+
+Yes. When you publish in several languages and your site uses Polylang or WPML, each post gets its language and the versions of one article are linked as translations. Each language's blog shows its own posts, and the language switcher goes from one version to the other. Only the languages you have set up in Polylang or WPML are used. Without these plugins, each language is simply its own post.
+
 = When are articles published? =
 
 On the free plan, when you press "Generate Now", and automatically on the 1st and 15th of each month. On paid plans you choose the days and the time, in your site's timezone.
@@ -183,6 +187,9 @@ Nora AI Publisher is built and maintained by Nora Coaching. Support: support@nor
 1. The settings screen: your subjects, language, tone, publishing mode and schedule.
 
 == Changelog ==
+
+= 1.4.0 =
+* New: works with Polylang and WPML. Each language version gets its language and is linked to its translations.
 
 = 1.3.0 =
 * New: 28 more languages, 40 in total, including Chinese, Arabic, Hindi, Indonesian, Korean, Persian, Vietnamese and Thai.
