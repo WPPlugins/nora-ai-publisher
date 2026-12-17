@@ -4,7 +4,7 @@ Tags: ai, blog, content, automation, aeo
 Requires at least: 5.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.3
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -148,7 +148,7 @@ Google's rules target pages produced in bulk with no value for the reader, howev
 
 = Which languages are supported? =
 
-English, French, Spanish, German, Portuguese, Italian, Dutch, Polish, Turkish, Russian, Japanese and Hebrew. You choose one main language on the free plan, and up to 10 languages on Pro. Articles are written in English first and then translated. Free and Starter use machine translation. Growth and Pro use AI translation, which reads more naturally.
+40 languages: English, Arabic, Bengali, Bulgarian, Catalan, Chinese (Simplified and Traditional), Croatian, Czech, Danish, Dutch, Filipino, Finnish, French, German, Greek, Hebrew, Hindi, Hungarian, Indonesian, Italian, Japanese, Korean, Malay, Norwegian, Persian, Polish, Portuguese, Romanian, Russian, Serbian, Slovak, Spanish, Swahili, Swedish, Thai, Turkish, Ukrainian, Urdu and Vietnamese. Arabic, Hebrew, Persian and Urdu articles are laid out right to left. You choose one main language on the free plan, and up to 10 languages on Pro. Articles are written in English first and then translated. Free and Starter use machine translation. Growth and Pro use AI translation, which reads more naturally.
 
 = When are articles published? =
 
@@ -183,6 +183,10 @@ Nora AI Publisher is built and maintained by Nora Coaching. Support: support@nor
 1. The settings screen: your subjects, language, tone, publishing mode and schedule.
 
 == Changelog ==
+
+= 1.3.0 =
+* New: 28 more languages, 40 in total, including Chinese, Arabic, Hindi, Indonesian, Korean, Persian, Vietnamese and Thai.
+* New: Arabic, Hebrew, Persian and Urdu articles are laid out right to left.
 
 = 1.2.3 =
 * Improved: your settings are saved automatically as you change them. No more Save button to forget.
