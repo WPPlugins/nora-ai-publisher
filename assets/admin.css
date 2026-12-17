@@ -96,3 +96,7 @@
 	color: #1a7e3c;
 	font-weight: 600;
 }
+
+.norap-wrap .norap-status-card h2 {
+	margin-top: 0;
+}

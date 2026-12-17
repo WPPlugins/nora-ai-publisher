@@ -4,7 +4,7 @@ Tags: ai, blog, content, automation, aeo
 Requires at least: 5.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,7 +23,7 @@ Website: [noraaipublisher.com](https://noraaipublisher.com/). Free tool: [check 
 * **No API key needed.** No OpenAI, Groq or image account to create. Everything is included.
 * **Any subject.** Describe what your site is about in your own words.
 * **Finds the hot topics for you.** It searches the live web for what people in your field are looking up and talking about right now, scores each idea out of 10, and writes about the top-scoring one you have not covered yet. Your readers get what is trending now, not last year's news.
-* **Complete articles that read like a person wrote them.** About 1,500 words with a hook that pulls the reader in, clear headings, relatable examples and a warm, everyday voice. Written to avoid the stiff, stock phrases that give AI text away.
+* **Complete articles that read like a person wrote them.** About 1,000 words with a hook that pulls the reader in, clear headings, relatable examples and a warm, everyday voice. Written to avoid the stiff, stock phrases that give AI text away.
 * **Written to be quoted.** Headings phrased as questions, a direct answer right under each one, and a FAQ at the end. This is the format Google and AI assistants lift answers from.
 * **Your language.** English, French, Spanish, German, Portuguese, Italian, Dutch, Polish, Turkish, Russian, Japanese or Hebrew.
 * **Cover image included.** A fitting image is added and set as the featured image.
@@ -183,6 +183,11 @@ Nora AI Publisher is built and maintained by Nora Coaching. Support: support@nor
 1. The settings screen: your subjects, language, tone, publishing mode and schedule.
 
 == Changelog ==
+
+= 1.2.2 =
+* Improved: the Generate Now button is now at the bottom of the settings page, after your settings.
+* Fixed: Generate Now saves your settings first, so the article follows what you just typed.
+* Changed: articles are now 900 to 1,200 words.
 
 = 1.2.1 =
 * Improved: if setup fails when you activate the plugin, the reason is sent to us so we can fix it (see External services). No passwords or content are sent.

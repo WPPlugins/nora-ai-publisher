@@ -226,7 +226,7 @@ class Norap_Admin_Page {
 		}
 
 		if ( empty( $subjects ) ) {
-			echo '<div class="notice notice-info inline"><p><strong>' . esc_html__( 'Start here:', 'nora-ai-publisher' ) . '</strong> ' . esc_html__( 'tell us what your site is about, save, then press Generate Now.', 'nora-ai-publisher' ) . '</p></div>';
+			echo '<div class="notice notice-info inline"><p><strong>' . esc_html__( 'Start here:', 'nora-ai-publisher' ) . '</strong> ' . esc_html__( 'tell us what your site is about below, then press Generate Now at the bottom of the page.', 'nora-ai-publisher' ) . '</p></div>';
 		}
 
 		?>
@@ -237,11 +237,6 @@ class Norap_Admin_Page {
 				<strong><?php esc_html_e( 'Posts this month:', 'nora-ai-publisher' ); ?></strong>
 				<?php echo esc_html( ( $usage['postsGenerated'] ?? 0 ) . ' / ' . ( $usage['postsLimit'] ?? 'unlimited' ) ); ?>
 			</p>
-			<button type="button" class="button button-primary" id="norap-generate-now" data-nonce="<?php echo esc_attr( wp_create_nonce( 'norap_admin_nonce' ) ); ?>">
-				<?php esc_html_e( 'Generate Now', 'nora-ai-publisher' ); ?>
-			</button>
-			<span id="norap-generate-status"></span>
-			<p class="description"><?php esc_html_e( 'Writes one article now, instead of waiting for the next scheduled run. This can take up to 2 minutes.', 'nora-ai-publisher' ); ?></p>
 		</div>
 
 		<form id="norap-settings-form">
@@ -371,6 +366,17 @@ class Norap_Admin_Page {
 				<span id="norap-save-status"></span>
 			</p>
 		</form>
+
+		<div class="norap-status-card">
+			<h2><?php esc_html_e( 'Write an article now', 'nora-ai-publisher' ); ?></h2>
+			<p class="description"><?php esc_html_e( 'Saves your settings above, then writes one article right away instead of waiting for the next scheduled run. This can take up to 2 minutes.', 'nora-ai-publisher' ); ?></p>
+			<p>
+				<button type="button" class="button button-primary" id="norap-generate-now">
+					<?php esc_html_e( 'Generate Now', 'nora-ai-publisher' ); ?>
+				</button>
+				<span id="norap-generate-status"></span>
+			</p>
+		</div>
 
 		<h2><?php esc_html_e( 'Upgrade Your Plan', 'nora-ai-publisher' ); ?></h2>
 		<p class="description"><?php esc_html_e( 'More posts per month, more languages, and a schedule on the days you choose.', 'nora-ai-publisher' ); ?></p>

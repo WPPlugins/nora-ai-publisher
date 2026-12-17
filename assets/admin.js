@@ -16,55 +16,77 @@
 			$el.toggleClass( 'norap-success', ! isError );
 		}
 
+		// Resolves when the settings are saved, rejects with the reason otherwise.
+		function saveSettings() {
+			var deferred = $.Deferred();
+			var data = $settingsForm.serializeArray();
+			data.push( { name: 'action', value: 'norap_save_settings' } );
+			data.push( { name: 'nonce', value: norapAdmin.nonce } );
+
+			setStatus( $saveStatus, 'Saving…', false );
+
+			$.post( norapAdmin.ajaxUrl, $.param( data ) )
+				.done( function ( response ) {
+					if ( response && response.success ) {
+						var message = response.data.message || 'Saved.';
+						if ( response.data.notes && response.data.notes.length ) {
+							message += ' (' + response.data.notes.join( ' ' ) + ')';
+						}
+						setStatus( $saveStatus, message, false );
+						deferred.resolve();
+					} else {
+						var error = ( response && response.data && response.data.message ) || 'Save failed.';
+						setStatus( $saveStatus, error, true );
+						deferred.reject( error );
+					}
+				} )
+				.fail( function () {
+					var error = 'Save failed, could not reach the server.';
+					setStatus( $saveStatus, error, true );
+					deferred.reject( error );
+				} );
+
+			return deferred.promise();
+		}
+
 		if ( $settingsForm.length ) {
 			$settingsForm.on( 'submit', function ( e ) {
 				e.preventDefault();
-
-				var data = $settingsForm.serializeArray();
-				data.push( { name: 'action', value: 'norap_save_settings' } );
-				data.push( { name: 'nonce', value: norapAdmin.nonce } );
-
-				setStatus( $saveStatus, 'Saving…', false );
-
-				$.post( norapAdmin.ajaxUrl, $.param( data ) )
-					.done( function ( response ) {
-						if ( response && response.success ) {
-							var message = response.data.message || 'Saved.';
-							if ( response.data.notes && response.data.notes.length ) {
-								message += ' (' + response.data.notes.join( ' ' ) + ')';
-							}
-							setStatus( $saveStatus, message, false );
-						} else {
-							setStatus( $saveStatus, ( response && response.data && response.data.message ) || 'Save failed.', true );
-						}
-					} )
-					.fail( function () {
-						setStatus( $saveStatus, 'Save failed, could not reach the server.', true );
-					} );
+				saveSettings();
 			} );
 		}
 
 		if ( $generateBtn.length ) {
 			$generateBtn.on( 'click', function () {
 				$generateBtn.prop( 'disabled', true );
-				setStatus( $generateStatus, 'Generating… this can take up to 2 minutes.', false );
+				setStatus( $generateStatus, 'Saving your settings…', false );
 
-				$.post( norapAdmin.ajaxUrl, {
-					action: 'norap_generate_now',
-					nonce: norapAdmin.nonce,
-				} )
-					.done( function ( response ) {
-						if ( response && response.success ) {
-							setStatus( $generateStatus, response.data.message || 'Done.', false );
-						} else {
-							setStatus( $generateStatus, ( response && response.data && response.data.message ) || 'Generation failed.', true );
-						}
-					} )
-					.fail( function () {
-						setStatus( $generateStatus, 'Request timed out or failed, the post may still be publishing in the background.', true );
-					} )
-					.always( function () {
+				// Save first, so the article follows what is on screen now.
+				saveSettings()
+					.fail( function ( error ) {
+						setStatus( $generateStatus, error, true );
 						$generateBtn.prop( 'disabled', false );
+					} )
+					.done( function () {
+						setStatus( $generateStatus, 'Generating… this can take up to 2 minutes.', false );
+
+						$.post( norapAdmin.ajaxUrl, {
+							action: 'norap_generate_now',
+							nonce: norapAdmin.nonce,
+						} )
+							.done( function ( response ) {
+								if ( response && response.success ) {
+									setStatus( $generateStatus, response.data.message || 'Done.', false );
+								} else {
+									setStatus( $generateStatus, ( response && response.data && response.data.message ) || 'Generation failed.', true );
+								}
+							} )
+							.fail( function () {
+								setStatus( $generateStatus, 'Request timed out or failed, the post may still be publishing in the background.', true );
+							} )
+							.always( function () {
+								$generateBtn.prop( 'disabled', false );
+							} );
 					} );
 			} );
 		}
