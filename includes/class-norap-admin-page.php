@@ -261,6 +261,9 @@ class Norap_Admin_Page {
 		$publish_mode = ( isset( $settings['publishMode'] ) && 'draft' === $settings['publishMode'] ) ? 'draft' : 'publish';
 
 		$can_schedule    = ! empty( $plan_limits['auto_publish'] );
+		if ( ! $can_schedule ) {
+			$publish_mode = 'draft'; // Publishing straight away is a paid feature.
+		}
 		$stored_schedule = isset( $settings['schedule'] ) ? $settings['schedule'] : '2_month';
 		$schedule_mode   = '2_month';
 		if ( 'daily' === $stored_schedule ) {
@@ -362,8 +365,11 @@ class Norap_Admin_Page {
 			<h2><?php esc_html_e( 'When an article is ready', 'nora-ai-publisher' ); ?></h2>
 			<p>
 				<label>
-					<input type="radio" name="publishMode" value="publish" <?php checked( $publish_mode, 'publish' ); ?> />
+					<input type="radio" name="publishMode" value="publish" <?php checked( $publish_mode, 'publish' ); ?> <?php disabled( ! $can_schedule ); ?> />
 					<?php esc_html_e( 'Publish it straight away', 'nora-ai-publisher' ); ?>
+					<?php if ( ! $can_schedule ) : ?>
+						<span class="description"><?php esc_html_e( '(paid plans)', 'nora-ai-publisher' ); ?></span>
+					<?php endif; ?>
 				</label><br />
 				<label>
 					<input type="radio" name="publishMode" value="draft" <?php checked( $publish_mode, 'draft' ); ?> />
@@ -437,7 +443,7 @@ class Norap_Admin_Page {
 		</div>
 
 		<h2><?php esc_html_e( 'Upgrade Your Plan', 'nora-ai-publisher' ); ?></h2>
-		<p class="description"><?php esc_html_e( 'More posts per month, more languages, and a schedule on the days you choose.', 'nora-ai-publisher' ); ?></p>
+		<p class="description"><?php esc_html_e( 'More posts per month, more languages, automatic publishing, and a schedule on the days you choose.', 'nora-ai-publisher' ); ?></p>
 		<div class="norap-plans-grid">
 			<?php foreach ( self::PAID_PLANS as $plan_key => $plan_info ) : ?>
 				<div class="norap-plan-card<?php echo ( $plan === $plan_key ) ? ' norap-plan-current' : ''; ?>">

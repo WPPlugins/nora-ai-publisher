@@ -4,7 +4,7 @@ Tags: ai, blog, content, automation, aeo
 Requires at least: 5.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.4.1
+Stable tag: 1.4.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,7 +29,7 @@ Website: [noraaipublisher.com](https://noraaipublisher.com/). Free tool: [check 
 * **Cover image included.** A fitting image is added and set as the featured image.
 * **Tags and category.** Tags are created for each post and the best matching category on your site is chosen.
 * **Links to your earlier posts.** New articles link to the ones already published, using their real addresses.
-* **Publish on autopilot, or review first.** Articles go live on their own at the time you choose, or wait as drafts so you read them before anyone else does. On the free plan they go out on the 1st and 15th of each month.
+* **Publish on autopilot, or review first.** On paid plans, articles go live on their own at the time you choose, or wait as drafts so you read them first. On the free plan, an article is written on the 1st and 15th of each month and waits as a draft until you publish it.
 * **8 writing tones.** Casual, professional, friendly, academic, inspirational and more.
 * **Your own keywords.** Add up to 15 keywords to steer what gets written.
 * **One-click Generate Now.** A finished post in about two minutes.
@@ -187,6 +187,9 @@ Nora AI Publisher is built and maintained by Nora Coaching. Support: support@nor
 1. The settings screen: your subjects, language, tone, publishing mode and schedule.
 
 == Changelog ==
+
+= 1.4.2 =
+* Changed: on the free plan, new articles are saved as drafts for you to read and publish. Publishing straight away is part of the paid plans.
 
 = 1.4.1 =
 * New: when you tick a second language and your site has no multilingual plugin, a short tip suggests the free Polylang plugin, with a one-click install button.
