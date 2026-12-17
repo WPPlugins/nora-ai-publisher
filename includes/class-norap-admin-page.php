@@ -240,6 +240,7 @@ class Norap_Admin_Page {
 		</div>
 
 		<form id="norap-settings-form">
+			<p class="description"><?php esc_html_e( 'Your changes are saved automatically.', 'nora-ai-publisher' ); ?></p>
 			<h2><?php esc_html_e( 'What is your site about?', 'nora-ai-publisher' ); ?></h2>
 			<p class="description">
 				<?php
@@ -361,15 +362,12 @@ class Norap_Admin_Page {
 				<?php esc_html_e( 'Include a cover image with each article', 'nora-ai-publisher' ); ?>
 			</label>
 
-			<p class="submit">
-				<button type="submit" class="button button-primary"><?php esc_html_e( 'Save Settings', 'nora-ai-publisher' ); ?></button>
-				<span id="norap-save-status"></span>
-			</p>
+			<div id="norap-save-status" role="status" aria-live="polite"></div>
 		</form>
 
 		<div class="norap-status-card">
 			<h2><?php esc_html_e( 'Write an article now', 'nora-ai-publisher' ); ?></h2>
-			<p class="description"><?php esc_html_e( 'Saves your settings above, then writes one article right away instead of waiting for the next scheduled run. This can take up to 2 minutes.', 'nora-ai-publisher' ); ?></p>
+			<p class="description"><?php esc_html_e( 'Writes one article right away with the settings above, instead of waiting for the next scheduled run. This can take up to 2 minutes.', 'nora-ai-publisher' ); ?></p>
 			<p>
 				<button type="button" class="button button-primary" id="norap-generate-now">
 					<?php esc_html_e( 'Generate Now', 'nora-ai-publisher' ); ?>

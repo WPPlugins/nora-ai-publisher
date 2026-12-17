@@ -3,7 +3,7 @@
  * Plugin Name:       Nora AI Publisher: AI Blog Writer & Auto Publishing
  * Plugin URI:        https://noraaipublisher.com
  * Description:       Write and publish blog posts automatically with AI. No API key needed. Articles built to be quoted by Google and AI assistants. Requires connecting to the Nora AI Publisher API (see the "External services" section of the readme).
- * Version:           1.2.2
+ * Version:           1.2.3
  * Requires at least: 5.6
  * Requires PHP:      7.4
  * Author:            Nora Coaching
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 define( 'NORAP_PLUGIN_FILE', __FILE__ );
 define( 'NORAP_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
-define( 'NORAP_VERSION', '1.2.2' );
+define( 'NORAP_VERSION', '1.2.3' );
 
 require_once NORAP_PLUGIN_DIR . 'includes/class-norap-api-client.php';
 require_once NORAP_PLUGIN_DIR . 'includes/class-norap-activation.php';

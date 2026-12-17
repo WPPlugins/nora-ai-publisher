@@ -4,7 +4,7 @@ Tags: ai, blog, content, automation, aeo
 Requires at least: 5.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.2
+Stable tag: 1.2.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -117,7 +117,7 @@ Support: support@noracoaching.com
 = First Article =
 
 1. Open the "Nora AI Publisher" menu in your WordPress admin sidebar.
-2. Say what your site is about, choose your language and tone, and save.
+2. Say what your site is about, choose your language and tone. Your choices are saved automatically.
 3. Press "Generate Now".
 
 == Frequently Asked Questions ==
@@ -183,6 +183,9 @@ Nora AI Publisher is built and maintained by Nora Coaching. Support: support@nor
 1. The settings screen: your subjects, language, tone, publishing mode and schedule.
 
 == Changelog ==
+
+= 1.2.3 =
+* Improved: your settings are saved automatically as you change them. No more Save button to forget.
 
 = 1.2.2 =
 * Improved: the Generate Now button is now at the bottom of the settings page, after your settings.

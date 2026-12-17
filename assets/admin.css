@@ -77,10 +77,27 @@
 	font-weight: 600;
 }
 
-#norap-generate-status,
-#norap-save-status {
+#norap-generate-status {
 	margin-left: 10px;
 	font-style: italic;
+}
+
+/* Autosave message, floating so it is seen wherever the change was made. */
+#norap-save-status {
+	position: fixed;
+	right: 24px;
+	bottom: 24px;
+	z-index: 9999;
+	max-width: 360px;
+	padding: 10px 16px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+#norap-save-status:empty {
+	display: none;
 }
 
 #norap-generate-status.norap-error,

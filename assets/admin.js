@@ -16,42 +16,88 @@
 			$el.toggleClass( 'norap-success', ! isError );
 		}
 
-		// Resolves when the settings are saved, rejects with the reason otherwise.
-		function saveSettings() {
+		var saveQueue = $.Deferred().resolve().promise();
+		var hideSavedTimer = null;
+
+		function showSaveStatus( text, isError ) {
+			clearTimeout( hideSavedTimer );
+			setStatus( $saveStatus, text, isError );
+		}
+
+		// One save request. Resolves when saved, rejects with the reason otherwise.
+		function postSettings() {
 			var deferred = $.Deferred();
 			var data = $settingsForm.serializeArray();
 			data.push( { name: 'action', value: 'norap_save_settings' } );
 			data.push( { name: 'nonce', value: norapAdmin.nonce } );
 
-			setStatus( $saveStatus, 'Saving…', false );
+			showSaveStatus( 'Saving…', false );
 
 			$.post( norapAdmin.ajaxUrl, $.param( data ) )
 				.done( function ( response ) {
 					if ( response && response.success ) {
-						var message = response.data.message || 'Saved.';
+						var message = 'Saved';
 						if ( response.data.notes && response.data.notes.length ) {
 							message += ' (' + response.data.notes.join( ' ' ) + ')';
+						} else {
+							hideSavedTimer = setTimeout( function () {
+								$saveStatus.text( '' );
+							}, 2500 );
 						}
 						setStatus( $saveStatus, message, false );
 						deferred.resolve();
 					} else {
-						var error = ( response && response.data && response.data.message ) || 'Save failed.';
-						setStatus( $saveStatus, error, true );
+						var error = ( response && response.data && response.data.message ) || 'Could not save your changes.';
+						showSaveStatus( error, true );
 						deferred.reject( error );
 					}
 				} )
 				.fail( function () {
-					var error = 'Save failed, could not reach the server.';
-					setStatus( $saveStatus, error, true );
+					var error = 'Could not save your changes, the server did not answer.';
+					showSaveStatus( error, true );
 					deferred.reject( error );
 				} );
 
 			return deferred.promise();
 		}
 
+		// Saves run one after another, so a slow save never overwrites a newer one.
+		function saveSettings() {
+			var deferred = $.Deferred();
+			saveQueue.always( function () {
+				postSettings().then( deferred.resolve, deferred.reject );
+			} );
+			saveQueue = deferred.promise();
+			return saveQueue;
+		}
+
+		function scheduleIsIncomplete() {
+			return 'days' === $( 'input[name="scheduleMode"]:checked' ).val() &&
+				! $( 'input[name="scheduledDays[]"]:checked' ).length;
+		}
+
 		if ( $settingsForm.length ) {
+			// Text boxes fire "change" when you leave them, the rest as soon as you pick.
+			var autosaveTimer = null;
+			$settingsForm.on( 'change', 'input, select, textarea', function () {
+				clearTimeout( autosaveTimer );
+				autosaveTimer = setTimeout( function () {
+					if ( ! $.trim( $settingsForm.find( 'input[name="subjects"]' ).val() ) ) {
+						showSaveStatus( 'Type what your site is about first, then your changes are saved.', false );
+						return;
+					}
+					if ( scheduleIsIncomplete() ) {
+						showSaveStatus( 'Tick at least one day to save your schedule.', false );
+						return;
+					}
+					saveSettings();
+				}, 400 );
+			} );
+
+			// Pressing Enter in a text box saves instead of reloading the page.
 			$settingsForm.on( 'submit', function ( e ) {
 				e.preventDefault();
+				clearTimeout( autosaveTimer );
 				saveSettings();
 			} );
 		}
@@ -61,7 +107,9 @@
 				$generateBtn.prop( 'disabled', true );
 				setStatus( $generateStatus, 'Saving your settings…', false );
 
-				// Save first, so the article follows what is on screen now.
+				// Save first, so the article follows what is on screen now,
+				// including a text box that is still being typed in.
+				clearTimeout( autosaveTimer );
 				saveSettings()
 					.fail( function ( error ) {
 						setStatus( $generateStatus, error, true );
