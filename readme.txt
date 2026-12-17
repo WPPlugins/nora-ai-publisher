@@ -4,7 +4,7 @@ Tags: ai, blog, content, automation, aeo
 Requires at least: 5.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -152,7 +152,7 @@ Google's rules target pages produced in bulk with no value for the reader, howev
 
 = Does it work with Polylang or WPML? =
 
-Yes. When you publish in several languages and your site uses Polylang or WPML, each post gets its language and the versions of one article are linked as translations. Each language's blog shows its own posts, and the language switcher goes from one version to the other. Only the languages you have set up in Polylang or WPML are used. Without these plugins, each language is simply its own post.
+Yes. When you publish in several languages and your site uses Polylang or WPML, each post gets its language and the versions of one article are linked as translations. Each language's blog shows its own posts, and the language switcher goes from one version to the other. Only the languages you have set up in Polylang or WPML are used. Without these plugins, each language is simply its own post. For a multilingual site we recommend the free Polylang plugin: the settings page offers to install it when you tick a second language.
 
 = When are articles published? =
 
@@ -187,6 +187,9 @@ Nora AI Publisher is built and maintained by Nora Coaching. Support: support@nor
 1. The settings screen: your subjects, language, tone, publishing mode and schedule.
 
 == Changelog ==
+
+= 1.4.1 =
+* New: when you tick a second language and your site has no multilingual plugin, a short tip suggests the free Polylang plugin, with a one-click install button.
 
 = 1.4.0 =
 * New: works with Polylang and WPML. Each language version gets its language and is linked to its translations.

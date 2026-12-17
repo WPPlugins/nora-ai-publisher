@@ -139,6 +139,14 @@
 			} );
 		}
 
+		// The Polylang tip only matters once a second language is ticked.
+		var $multilingualTip = $( '#norap-multilingual-tip' );
+		function toggleMultilingualTip() {
+			$multilingualTip.toggle( $( 'input[name="extraLanguages[]"]:checked' ).length > 0 );
+		}
+		$( 'input[name="extraLanguages[]"]' ).on( 'change', toggleMultilingualTip );
+		toggleMultilingualTip();
+
 		// The weekday boxes only matter for "On the days I choose".
 		var $scheduleDays = $( '#norap-schedule-days' );
 		function toggleScheduleDays() {

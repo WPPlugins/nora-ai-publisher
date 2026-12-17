@@ -114,6 +114,37 @@ class Norap_Admin_Page {
 	}
 
 	/**
+	 * Suggests Polylang when the site can publish in several languages but
+	 * has no multilingual plugin. Hidden until a second language is ticked
+	 * (see admin.js). Empty when it does not apply.
+	 *
+	 * @param int $max_languages Languages allowed on the current plan.
+	 * @return string HTML.
+	 */
+	private function multilingual_tip( $max_languages ) {
+		if ( $max_languages < 2 || function_exists( 'pll_languages_list' ) || defined( 'ICL_SITEPRESS_VERSION' ) ) {
+			return '';
+		}
+
+		$link = '';
+		if ( current_user_can( 'install_plugins' ) ) {
+			if ( file_exists( WP_PLUGIN_DIR . '/polylang/polylang.php' ) ) {
+				$url   = wp_nonce_url( self_admin_url( 'plugins.php?action=activate&plugin=polylang/polylang.php' ), 'activate-plugin_polylang/polylang.php' );
+				$label = __( 'Activate Polylang', 'nora-ai-publisher' );
+			} else {
+				$url   = wp_nonce_url( self_admin_url( 'update.php?action=install-plugin&plugin=polylang' ), 'install-plugin_polylang' );
+				$label = __( 'Install Polylang', 'nora-ai-publisher' );
+			}
+			$link = ' <a class="button" href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a>';
+		}
+
+		return '<div class="notice notice-info inline" id="norap-multilingual-tip" style="display:none"><p>'
+			. '<strong>' . esc_html__( 'Publishing in several languages?', 'nora-ai-publisher' ) . '</strong> '
+			. esc_html__( 'Install the free Polylang plugin so each language gets its own blog and visitors can switch between translations. After installing, add your languages under Languages in the menu. Your next articles are then sorted and linked automatically.', 'nora-ai-publisher' )
+			. $link . '</p></div>';
+	}
+
+	/**
 	 * Day names for the schedule checkboxes, keyed like the backend's day keys.
 	 */
 	private static function day_labels() {
@@ -317,6 +348,7 @@ class Norap_Admin_Page {
 					</label>
 				<?php endforeach; ?>
 			</div>
+			<?php echo $this->multilingual_tip( $max_languages ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
 
 			<h2><?php esc_html_e( 'Tone', 'nora-ai-publisher' ); ?></h2>
 			<select name="tone">
